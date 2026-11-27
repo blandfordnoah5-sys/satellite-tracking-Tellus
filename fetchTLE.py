@@ -24,3 +24,9 @@ with load.open('stations.tle') as f:
     satellites = list(parse_tle_file(f, ts))
 
 print('Loaded',len(satellites), 'satellites')
+
+
+## Indexing Satellites ##
+by_name = {sat.name: sat for sat in satellites}
+satellite = by_name['ISS (ZARYA)']
+print(satellite)
